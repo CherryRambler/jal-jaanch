@@ -1,0 +1,77 @@
+# Demo task pack: rules
+# How each result is judged. Limits are BIS IS 10500, from the Ministry of
+# Jal Shakti's published extract (PIB, 21 July 2022).
+# A rule with no `permissible` range means "no relaxation": the acceptable
+# limit is also the hard limit.
+
+version: demo-2026-12
+
+policy:
+  above_acceptable: lab_referral             # kit results are indicative; a lab confirms
+  above_permissible: lab_referral_and_alert  # also alert the Pani Samiti and block chemist
+  conflict_chart_steps: 1                    # spoken and photo readings may differ by 1 chart step
+
+limits:
+  - id: L-turbidity
+    parameter: turbidity
+    unit: NTU
+    acceptable: {high: 1}
+    permissible: {high: 5}
+    source: BIS IS 10500 (PIB extract, 21 Jul 2022)
+    effective_from: 2026-12-23
+  - id: L-ph
+    parameter: ph
+    unit: pH
+    acceptable: {low: 6.5, high: 8.5}
+    source: BIS IS 10500 (PIB extract, 21 Jul 2022)
+    effective_from: 2026-12-23
+  - id: L-total-hardness
+    parameter: total_hardness
+    unit: mg/L
+    acceptable: {high: 200}
+    permissible: {high: 600}
+    source: BIS IS 10500 (PIB extract, 21 Jul 2022)
+    effective_from: 2026-12-23
+  - id: L-total-alkalinity
+    parameter: total_alkalinity
+    unit: mg/L
+    acceptable: {high: 200}
+    permissible: {high: 600}
+    source: BIS IS 10500 (PIB extract, 21 Jul 2022)
+    effective_from: 2026-12-23
+  - id: L-chloride
+    parameter: chloride
+    unit: mg/L
+    acceptable: {high: 250}
+    permissible: {high: 1000}
+    source: BIS IS 10500 (PIB extract, 21 Jul 2022)
+    effective_from: 2026-12-23
+  - id: L-iron
+    parameter: iron
+    unit: mg/L
+    acceptable: {high: 1.0}
+    source: BIS IS 10500 (PIB extract, 21 Jul 2022)
+    effective_from: 2026-12-23
+  - id: L-nitrate
+    parameter: nitrate
+    unit: mg/L
+    acceptable: {high: 45}
+    source: BIS IS 10500 (PIB extract, 21 Jul 2022)
+    effective_from: 2026-12-23
+  - id: L-fluoride
+    parameter: fluoride
+    unit: mg/L
+    acceptable: {high: 1.0}
+    permissible: {high: 1.5}
+    source: BIS IS 10500 (PIB extract, 21 Jul 2022)
+    effective_from: 2026-12-23
+# residual_chlorine has no rule: the extract gives no limit, so it must come
+# from EY's task pack. Until then its readings are recorded but not judged.
+
+bacteria:
+  id: B-h2s
+  positive_when: black
+  action: lab_referral_and_alert
+  read_after_hours: 24
+  read_before_hours: 48
+  source: UNICEF Supply H2S test kit; JJM framework section 3.3

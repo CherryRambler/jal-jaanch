@@ -1,0 +1,103 @@
+# Demo task pack: checklist
+# What the tester must do in one session. This is a stand-in built from the
+# Jal Jeevan Mission procedure until EY's task pack arrives. Values marked
+# PLACEHOLDER must be replaced from your own test kit's leaflet and chart.
+
+version: demo-2026-12
+source: >-
+  JJM Water Quality Monitoring and Surveillance Framework (sections 3.3, 4.3);
+  JJM draft water quality guidelines, February 2021 (sections 5.5.5, 5.5.6)
+
+# Where water is collected. Coordinates are fictional.
+sampling_points:
+  - id: hp-ward3
+    name: Hand pump, ward 3
+    kind: hand_pump
+    gps: {lat: 25.6100, lon: 85.1400}
+    max_distance_m: 50
+  - id: tap-tail-1
+    name: Tail-end tap 1, school road
+    kind: tap
+    gps: {lat: 25.6125, lon: 85.1452}
+    max_distance_m: 50
+  - id: tap-tail-2
+    name: Tail-end tap 2, temple lane
+    kind: tap
+    gps: null            # no coordinates yet, so the location check is skipped
+    max_distance_m: null
+
+# The nine field-test-kit parameters, in the order the tester runs them.
+#   read_window_s: seconds after adding the reagent when the colour may be read
+#   chart_values:  the steps printed on the kit's colour chart
+parameters:
+  - id: turbidity
+    name: Turbidity
+    unit: NTU
+    read_window_s: [0, 300]                         # PLACEHOLDER
+    chart_values: [0, 1, 5, 10, 25]                  # PLACEHOLDER
+  - id: ph
+    name: pH
+    unit: pH
+    read_window_s: [30, 300]                        # PLACEHOLDER
+    chart_values: [5.5, 6.0, 6.5, 7.0, 7.5, 8.0, 8.5, 9.0, 9.5]   # PLACEHOLDER
+  - id: total_hardness
+    name: Total hardness
+    unit: mg/L
+    read_window_s: [60, 600]                        # PLACEHOLDER
+    chart_values: [0, 100, 200, 300, 400, 600, 800]  # PLACEHOLDER
+  - id: total_alkalinity
+    name: Total alkalinity
+    unit: mg/L
+    read_window_s: [60, 600]                        # PLACEHOLDER
+    chart_values: [0, 100, 200, 300, 400, 600, 800]  # PLACEHOLDER
+  - id: chloride
+    name: Chloride
+    unit: mg/L
+    read_window_s: [60, 600]                        # PLACEHOLDER
+    chart_values: [0, 100, 250, 500, 1000, 1500]     # PLACEHOLDER
+  - id: residual_chlorine
+    name: Residual chlorine
+    unit: mg/L
+    read_window_s: [30, 300]                        # PLACEHOLDER
+    chart_values: [0, 0.2, 0.5, 1.0, 2.0]            # PLACEHOLDER
+  - id: iron
+    name: Iron
+    unit: mg/L
+    read_window_s: [60, 600]                        # PLACEHOLDER
+    chart_values: [0, 0.3, 1.0, 3.0, 5.0]            # PLACEHOLDER
+  - id: nitrate
+    name: Nitrate
+    unit: mg/L
+    read_window_s: [60, 600]                        # PLACEHOLDER
+    chart_values: [0, 10, 25, 45, 100]               # PLACEHOLDER
+  - id: fluoride
+    name: Fluoride
+    unit: mg/L
+    read_window_s: [60, 600]                        # PLACEHOLDER
+    chart_values: [0, 0.5, 1.0, 1.5, 2.0, 3.0]       # PLACEHOLDER
+
+# The bacteria vial is read later, so it is listed apart from the kit tests.
+bacteria_test:
+  id: h2s_vial
+  name: H2S vial (bacteria present or absent)
+
+# Yes/no questions; each "yes" adds one point of contamination risk.
+sanitary_inspection:
+  source: >-
+    Adapted from the WASH FIT sanitary inspection form for a tube well with a
+    hand pump. Replace with the form in EY's task pack.
+  questions:
+    - {id: si-01, text: "Is the hand pump loose or damaged where it joins the casing?"}
+    - {id: si-02, text: "Is there a latrine within 10 metres of the hand pump?"}
+    - {id: si-03, text: "Is there a latrine or other source of faeces on higher ground than the pump?"}
+    - {id: si-04, text: "Is there any other source of contamination within 10 metres, such as animals, rubbish or a road?"}
+    - {id: si-05, text: "Does water stand within 2 metres of the hand pump?"}
+    - {id: si-06, text: "Is the drainage channel missing, cracked or blocked?"}
+    - {id: si-07, text: "Is the concrete apron around the pump missing or cracked?"}
+    - {id: si-08, text: "Does spilt water collect on the apron?"}
+    - {id: si-09, text: "Is the fence around the pump missing or broken?"}
+    - {id: si-10, text: "Is the seal around the well casing missing or damaged?"}
+  risk_bands:
+    - {label: low, min_yes: 0, max_yes: 2}
+    - {label: medium, min_yes: 3, max_yes: 6}
+    - {label: high, min_yes: 7, max_yes: 10}
